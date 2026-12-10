@@ -10,6 +10,15 @@
   <main class="app">
     <h1>Habit Tracker</h1>
 
+    <section id="counter" class="counter" aria-live="polite">
+      <div class="counter-numbers">
+        <span id="counter-done" class="counter-done">0</span>
+        <span class="counter-total">/ <span id="counter-total">0</span></span>
+      </div>
+      <div class="counter-label">habits completed today</div>
+      <div class="counter-bar"><div id="counter-fill" class="counter-fill"></div></div>
+    </section>
+
     <form id="habit-form" class="habit-form">
       <label for="habit-input" class="visually-hidden">New habit</label>
       <input id="habit-input" type="text" placeholder="Add a new habit…" maxlength="60" autocomplete="off" required>
