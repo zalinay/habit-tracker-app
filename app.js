@@ -30,20 +30,25 @@ function dateKey(date) {
   return `${y}-${m}-${d}`;
 }
 
-// Last 7 days, oldest first, ending with today.
-function getLastSevenDays() {
+// The current week, Monday to Sunday (left to right).
+function getCurrentWeek() {
+  const now = new Date();
+  const daysSinceMonday = (now.getDay() + 6) % 7;
   const days = [];
-  for (let i = 6; i >= 0; i--) {
-    const date = new Date();
-    date.setDate(date.getDate() - i);
+  for (let i = 0; i < 7; i++) {
+    const date = new Date(now.getFullYear(), now.getMonth(), now.getDate() - daysSinceMonday + i);
     days.push({
       key: dateKey(date),
       label: date.toLocaleDateString(undefined, { weekday: "short" }),
-      isToday: i === 0,
+      isToday: i === daysSinceMonday,
+      isFuture: i > daysSinceMonday,
     });
   }
   return days;
 }
+
+// Remembers the square just toggled so it can play a small pop animation.
+let justToggled = null;
 
 let habits = loadHabits();
 
@@ -55,6 +60,17 @@ function toggleDay(habitId, key) {
   } else {
     habit.doneDates.push(key);
   }
+  justToggled = `${habitId}:${key}`;
+  saveHabits(habits);
+  render();
+  justToggled = null;
+}
+
+function deleteHabit(habitId) {
+  const habit = habits.find((h) => h.id === habitId);
+  if (!habit) return;
+  if (!confirm(`Remove "${habit.name}" and its history?`)) return;
+  habits = habits.filter((h) => h.id !== habitId);
   saveHabits(habits);
   render();
 }
@@ -70,7 +86,7 @@ function createHabitItem(habit, days) {
   name.className = "habit-name";
   name.textContent = habit.name;
 
-  const todayKey = days[days.length - 1].key;
+  const todayKey = days.find((d) => d.isToday).key;
   const todayLabel = document.createElement("label");
   todayLabel.className = "today-check";
   const checkbox = document.createElement("input");
@@ -79,7 +95,19 @@ function createHabitItem(habit, days) {
   checkbox.addEventListener("change", () => toggleDay(habit.id, todayKey));
   todayLabel.append(checkbox, " Today");
 
-  top.append(name, todayLabel);
+  const remove = document.createElement("button");
+  remove.type = "button";
+  remove.className = "delete-btn";
+  remove.textContent = "\u00d7";
+  remove.setAttribute("aria-label", `Remove ${habit.name}`);
+  remove.title = "Remove habit";
+  remove.addEventListener("click", () => deleteHabit(habit.id));
+
+  const actions = document.createElement("div");
+  actions.className = "habit-actions";
+  actions.append(todayLabel, remove);
+
+  top.append(name, actions);
 
   const grid = document.createElement("div");
   grid.className = "week-grid";
@@ -98,6 +126,8 @@ function createHabitItem(habit, days) {
     square.className = "day-square";
     if (done) square.classList.add("done");
     if (day.isToday) square.classList.add("today");
+    if (day.isFuture) square.disabled = true;
+    if (justToggled === `${habit.id}:${day.key}`) square.classList.add("pop");
     square.setAttribute("aria-pressed", String(done));
     square.setAttribute("aria-label", `${habit.name}, ${day.label} ${day.key}`);
     square.addEventListener("click", () => toggleDay(habit.id, day.key));
@@ -111,7 +141,7 @@ function createHabitItem(habit, days) {
 }
 
 function render() {
-  const days = getLastSevenDays();
+  const days = getCurrentWeek();
   list.innerHTML = "";
   habits.forEach((habit) => list.appendChild(createHabitItem(habit, days)));
   emptyMessage.hidden = habits.length > 0;
