@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Habit Tracker</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="app">
+    <h1>Habit Tracker</h1>
+
+    <form id="habit-form" class="habit-form">
+      <label for="habit-input" class="visually-hidden">New habit</label>
+      <input id="habit-input" type="text" placeholder="Add a new habit…" maxlength="60" autocomplete="off" required>
+      <button type="submit">Add</button>
+    </form>
+
+    <p id="empty-message" class="empty-message">Add your habits</p>
+    <ul id="habit-list" class="habit-list"></ul>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>
