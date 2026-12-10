@@ -70,6 +70,77 @@ h1 {
   word-break: break-word;
 }
 
+.habit-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 10px;
+}
+
+.habit-name {
+  font-weight: 600;
+}
+
+.today-check {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 0.9rem;
+  color: #4b5160;
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+.week-grid {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 6px;
+}
+
+.day {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+}
+
+.day-label {
+  font-size: 0.7rem;
+  color: #6b7280;
+}
+
+.day-square {
+  width: 100%;
+  max-width: 36px;
+  aspect-ratio: 1;
+  padding: 0;
+  background: #e8eaee;
+  border: 1px solid #d5d9e0;
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+.day-square:hover {
+  background: #d5d9e0;
+}
+
+.day-square.done {
+  background: #4f7cff;
+  border-color: #3a67eb;
+}
+
+.day-square.today {
+  outline: 2px solid #1f2430;
+  outline-offset: 1px;
+}
+
+.day-square:focus-visible,
+.today-check input:focus-visible {
+  outline: 2px solid #4f7cff;
+  outline-offset: 2px;
+}
+
 .empty-message {
   color: #6b7280;
 }
