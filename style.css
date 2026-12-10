@@ -20,6 +20,66 @@ h1 {
   margin: 0 0 20px;
 }
 
+.counter {
+  margin-bottom: 20px;
+  padding: 12px 16px;
+  text-align: center;
+  background: #fff;
+  border: 1px solid #e1e4e9;
+  border-radius: 12px;
+}
+
+.counter-numbers {
+  display: flex;
+  justify-content: center;
+  align-items: baseline;
+  gap: 6px;
+  line-height: 1;
+}
+
+.counter-done {
+  font-size: 2.25rem;
+  font-weight: 700;
+  color: #9c636d;
+}
+
+.counter-total {
+  font-size: 1.25rem;
+  font-weight: 600;
+  color: #9a8a8a;
+}
+
+.counter-label {
+  margin: 4px 0 10px;
+  font-size: 0.85rem;
+  color: #6b7280;
+}
+
+.counter-bar {
+  height: 6px;
+  background: #e8eaee;
+  border-radius: 999px;
+  overflow: hidden;
+}
+
+.counter-fill {
+  height: 100%;
+  width: 0;
+  background: #d9a5a5;
+  border-radius: 999px;
+  transition: width 0.3s ease;
+}
+
+.counter.all-done .counter-fill {
+  background: #9c636d;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .counter-fill {
+    transition: none;
+  }
+}
+
 .habit-form {
   display: flex;
   gap: 8px;

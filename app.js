@@ -4,6 +4,10 @@ const form = document.getElementById("habit-form");
 const input = document.getElementById("habit-input");
 const list = document.getElementById("habit-list");
 const emptyMessage = document.getElementById("empty-message");
+const counter = document.getElementById("counter");
+const counterDone = document.getElementById("counter-done");
+const counterTotal = document.getElementById("counter-total");
+const counterFill = document.getElementById("counter-fill");
 
 function loadHabits() {
   try {
@@ -140,8 +144,18 @@ function createHabitItem(habit, days) {
   return li;
 }
 
+function renderCounter(todayKey) {
+  const total = habits.length;
+  const done = habits.filter((h) => h.doneDates.includes(todayKey)).length;
+  counterDone.textContent = done;
+  counterTotal.textContent = total;
+  counterFill.style.width = total ? `${(done / total) * 100}%` : "0%";
+  counter.classList.toggle("all-done", total > 0 && done === total);
+}
+
 function render() {
   const days = getCurrentWeek();
+  renderCounter(days.find((d) => d.isToday).key);
   list.innerHTML = "";
   habits.forEach((habit) => list.appendChild(createHabitItem(habit, days)));
   emptyMessage.hidden = habits.length > 0;
