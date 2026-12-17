@@ -9,8 +9,8 @@
   --ink: #1d3a24;
   --mist: #1d3a24;
   --mist-dim: #526e58;
-  --font-display: "Young Serif", Georgia, "Times New Roman", serif;
-  --font-body: "Hanken Grotesk", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-display: "Iowan Old Style", "Palatino Linotype", Palatino, "Book Antiqua", Georgia, serif;
+  --font-body: system-ui, -apple-system, "Segoe UI", sans-serif;
 }
 
 * {
