@@ -43,7 +43,7 @@ function getCurrentWeek() {
     const date = new Date(now.getFullYear(), now.getMonth(), now.getDate() - daysSinceMonday + i);
     days.push({
       key: dateKey(date),
-      label: date.toLocaleDateString(undefined, { weekday: "short" }),
+      label: date.toLocaleDateString("en-US", { weekday: "short" }),
       isToday: i === daysSinceMonday,
       isFuture: i > daysSinceMonday,
     });
